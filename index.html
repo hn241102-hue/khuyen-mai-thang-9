@@ -1456,7 +1456,7 @@ body.is-resizing{user-select:none;cursor:col-resize}.toast{font-size:14px}.board
           <footer class="table-footer">
             <button class="outline-button" id="addLookupRow" type="button"><span>＋</span> Thêm số tiền</button>
             <span class="row-counter" id="lookupCounter">3/10 dòng</span>
-            <p class="formula-inline"><span class="biz-copy">Tiền KM = (Số tiền nạp ÷ 1,08) × Tổng tỷ lệ ưu đãi.</span><span class="dec-copy">Ưu đãi tính trên số tiền chưa VAT (số tiền nạp ÷ 1,08).</span></p>
+            <p class="formula-inline"><span class="biz-copy">Tiền KM = (Số tiền nạp ÷ 1,08) × Tổng tỷ lệ ưu đãi.</span><span class="dec-copy">Ưu đãi tính trên số tiền chưa VAT. GotIt làm tròn đến 10.000đ: lẻ dưới 5.000đ làm tròn xuống, từ 5.000đ làm tròn lên.</span></p>
           </footer>
 
           <div class="policy-area">
@@ -1535,7 +1535,7 @@ body.is-resizing{user-select:none;cursor:col-resize}.toast{font-size:14px}.board
               <div><span class="detail-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span><span data-bonus-label>Ontop</span><strong><span class="biz-copy">30–60 ngày tùy mức nạp</span><span class="dec-copy">TKKM: 90 ngày · GotIt: 12 tháng</span></strong></span></div>
               <div class="board-contact-block"><span>Liên hệ tư vấn</span><strong id="boardContact">Chọn phương án phù hợp với bạn</strong></div>
             </div>
-            <div class="board-footnote"><span class="biz-copy">Tiền KM = (Giá trị HĐ ÷ 1,08) × Tổng % khuyến mãi. Mức ưu đãi thay đổi theo giá trị HĐ.</span><span class="dec-copy">Tổng ưu đãi gồm BP, TKKM nạp sớm và giá trị voucher GotIt; tính trên số tiền chưa VAT.</span></div>
+            <div class="board-footnote"><span class="biz-copy">Tiền KM = (Giá trị HĐ ÷ 1,08) × Tổng % khuyến mãi. Mức ưu đãi thay đổi theo giá trị HĐ.</span><span class="dec-copy">Tổng ưu đãi gồm BP, TKKM nạp sớm và giá trị voucher GotIt đã làm tròn đến 10.000đ; tỷ lệ tính trên số tiền chưa VAT.</span></div>
             <button class="board-resizer" id="boardResizeHandle" type="button" aria-label="Kéo giãn bảng phương án; phím trái phải chỉnh chiều rộng, lên xuống chỉnh giãn dòng" title="Kéo giãn bảng">⤡</button>
           </div>
           </div>
@@ -1612,18 +1612,7 @@ const CAMPAIGN = Object.freeze({
 
 const CAMPAIGNS = Object.freeze({
   personal: CAMPAIGN,
-  business: Object.freeze({
-    name: "Nạp nhanh kẻo lỡ – Ưu đãi đang chờ",
-    headline: ["Nạp nhanh kẻo lỡ", "Ưu đãi đang chờ"],
-    start: "09/11/2026",
-    end: "13/11/2026",
-    short: "09–13/11",
-    period: "09/11 – 13/11/2026",
-    month: "11",
-    year: "2026",
-    bonusLabel: "Ontop",
-    bannerLabel: "FLASH SALE",
-  }),
+  business: Object.freeze({...CAMPAIGN, headline: ["Nạp sớm thêm quà", "Dành cho khách hàng doanh nghiệp"]}),
 });
 
 const CUSTOMER_LABELS = Object.freeze({
@@ -1644,12 +1633,15 @@ const TIERS = Object.freeze({
     {label:"Từ 300 triệu",min:300000000,max:null,regular:40,flash:5,gotit:5,flashDays:90}
   ],
   business: [
-    { label: "5 – < 10 triệu", min: 5_000_000, max: 10_000_000, regular: 0, flash: 20, flashDays: 30 },
-    { label: "10 – < 20 triệu", min: 10_000_000, max: 20_000_000, regular: 5, flash: 23, flashDays: 60 },
-    { label: "20 – < 50 triệu", min: 20_000_000, max: 50_000_000, regular: 7, flash: 23, flashDays: 60 },
-    { label: "50 – < 100 triệu", min: 50_000_000, max: 100_000_000, regular: 10, flash: 24, flashDays: 60 },
-    { label: "100 – < 300 triệu", min: 100_000_000, max: 300_000_000, regular: 12, flash: 26, flashDays: 60 },
-    { label: "≥ 300 triệu", min: 300_000_000, max: null, regular: 14, flash: 26, flashDays: 60 },
+    {label:"2 – < 5 triệu", min:2000000, max:5000000, regular:12, flash:4, gotit:0, regularDays:30, flashDays:90},
+    {label:"5 – < 10 triệu", min:5000000, max:10000000, regular:28, flash:2, gotit:2, regularDays:180, flashDays:90},
+    {label:"10 – < 20 triệu", min:10000000, max:20000000, regular:32, flash:4, gotit:2, regularDays:180, flashDays:90},
+    {label:"20 – < 50 triệu", min:20000000, max:50000000, regular:34, flash:4, gotit:4, regularDays:180, flashDays:90},
+    {label:"50 – < 100 triệu", min:50000000, max:100000000, regular:36, flash:4, gotit:4, regularDays:180, flashDays:90},
+    {label:"100 – < 300 triệu", min:100000000, max:300000000, regular:40, flash:4, gotit:4, regularDays:180, flashDays:90},
+    {label:"300 – < 600 triệu", min:300000000, max:600000000, regular:42, flash:5, gotit:5, regularDays:180, flashDays:90},
+    {label:"600 triệu – < 1 tỷ", min:600000000, max:1000000000, regular:43, flash:5, gotit:5, regularDays:180, flashDays:90},
+    {label:"Từ 1 tỷ", min:1000000000, max:null, regular:46, flash:5, gotit:5, regularDays:180, flashDays:90}
   ],
 });
 
@@ -1732,7 +1724,7 @@ function calculatePromotion(customer, amount, includeFlash = true) {
   return {
     amount: safeAmount,
     tier,
-    beforeVat, accountRate, gotitRate, gotitMoney: Math.round(beforeVat * gotitRate / 100),
+    beforeVat, accountRate, gotitRate, gotitMoney: Math.round((safeAmount * gotitRate) / (Math.round(100 * (1 + VAT_RATE)) * 10000)) * 10000,
     regularRate,
     flashRate,
     flashDays: flashRate ? tier.flashDays : null,
@@ -1818,9 +1810,9 @@ function renderBankOptions() {
   els.bankSelect.value = String(state.bankIndex);
 }
 
-const isDec = () => state.customer === "personal";
+const isDec = () => CAMPAIGNS[state.customer].month === "12";
 function decCells(c) {
-  const item=(rate,money,cls)=>`<td class="dec-cell ${cls}"><b>${rate}%</b><small>${formatMoney(money)}</small></td>`;
+  const item=(rate,money,cls)=>`<td class="dec-cell ${cls}"><b>${rate}%</b><small>${formatMoney(money)}</small>${cls==="bp" && c.tier?.regularDays ? `<small>HSD ${c.tier.regularDays} ngày</small>` : ""}</td>`;
   return item(c.regularRate,c.regularMoney,'bp')+item(c.flashRate,c.flashMoney,'tkkm')+
     (c.gotitRate ? item(c.gotitRate,c.gotitMoney,'gotit') : '<td class="dec-cell gotit">—</td>')+
     item(c.totalRate,c.totalPromo+c.gotitMoney,'combined');
@@ -1849,7 +1841,7 @@ function renderCustomerState() {
   document.querySelector('.campaign-season').textContent = `ƯU ĐÃI THÁNG ${campaign.month} / ${campaign.year}`;
   document.querySelector('#boardHeadlineMain').textContent = campaign.headline[0];
   document.querySelector('#boardHeadlineBenefit').textContent = campaign.headline[1];
-  document.querySelector('#boardHeadlineBenefit').style.fontSize = state.customer === 'personal' ? '34px' : '';
+  document.querySelector('#boardHeadlineBenefit').style.fontSize = isDec() ? '34px' : '';
   document.querySelector('#boardDateText').textContent = campaign.period;
   document.querySelector('#boardBonusPeriod').textContent = 'HSD 30–60 ngày';
   document.querySelector('.column-resizer[data-column="2"]').setAttribute('aria-label', `Độ rộng cột ${campaign.bonusLabel}`);
@@ -1936,9 +1928,9 @@ function renderPolicyTables() {
       const rows = tiers
         .map((tier) => {
           const flash = state.includeFlash ? tier.flash : 0;
-          if(customer==='personal'){
+          if(campaign.month==='12'){
             const c=calculatePromotion(customer,tier.min,state.includeFlash);
-            return `<tr><td>${escapeHtml(tier.label)}</td><td>${c.regularRate}%</td><td>${c.flashRate}%</td><td>${c.gotitRate ? c.gotitRate+'%' : '—'}</td><td>${c.totalRate}%</td></tr>`;
+            return `<tr><td>${escapeHtml(tier.label)}</td><td>${c.regularRate}%${c.tier.regularDays ? `<small class="bonus-validity">HSD ${c.tier.regularDays} ngày</small>` : ""}</td><td>${c.flashRate}%</td><td>${c.gotitRate ? c.gotitRate+'%' : '—'}</td><td>${c.totalRate}%</td></tr>`;
           }
           return `
             <tr>
@@ -1955,7 +1947,7 @@ function renderPolicyTables() {
           <h4>${CUSTOMER_LABELS[customer]} · ${campaign.short}/${campaign.year}</h4>
           <div class="table-scroll">
             <table class="policy-table">
-              <thead><tr><th>Mức nạp (gồm VAT)</th>${customer==="personal" ? "<th>BP · 01–31/12</th><th>TKKM · 90 ngày</th><th>GotIt · 12 tháng</th>" : `<th>Thường<small class="bonus-validity">HSD 180 ngày</small></th><th>${campaign.bonusLabel}</th>`}<th>Tổng</th></tr></thead>
+              <thead><tr><th>Mức nạp (gồm VAT)</th>${campaign.month==="12" ? "<th>BP · 01–31/12</th><th>TKKM · 90 ngày</th><th>GotIt · 12 tháng</th>" : `<th>Thường<small class="bonus-validity">HSD 180 ngày</small></th><th>${campaign.bonusLabel}</th>`}<th>Tổng</th></tr></thead>
               <tbody>${rows}</tbody>
             </table>
           </div>
@@ -2252,7 +2244,7 @@ function createPromotionCanvas() {
     drawCanvasIcon(ctx,'bolt',boltX,153,38,'#e40024');
   }
   canvasText(ctx,isDec()&&!state.includeFlash?'Ưu đãi tháng 12':campaign.headline[0],32,261,44,800,'#111b35',width*.53-42);
-  canvasText(ctx,campaign.headline[1],32,314,state.customer === 'personal' ? 34 : 44,800,'#111b35',width*.53-42);
+  canvasText(ctx,campaign.headline[1],32,314,isDec() ? 34 : 44,800,'#111b35',width*.53-42);
   if (state.includeFlash) {
     drawRoundRect(ctx,32,337,216,34,8,'#fff0f3','#f4bac6');
     canvasText(ctx,campaign.period,140,360,16,700,'#d60a30',200,'center');
@@ -2295,6 +2287,7 @@ function createPromotionCanvas() {
       if(isDec()){
         const [pct,money,color]=[[calc.regularRate,calc.regularMoney,'#C8102E'],[calc.flashRate,calc.flashMoney,'#C4510D'],[calc.gotitRate,calc.gotitMoney,'#976600'],[calc.totalRate,calc.totalPromo+calc.gotitMoney,'#047857']][i-1];
         canvasText(ctx,i===3&&!pct?'—':pct+'%',cx,mid-5,23,800,color,cw-18,'center');
+        if(i===1 && calc.tier?.regularDays)canvasText(ctx,`HSD ${calc.tier.regularDays} ngày`,cx,mid+44,11,500,'#67738a',cw-18,'center');
         if(i!==3||pct)canvasText(ctx,formatMoney(money),cx,mid+24,14,600,color,cw-18,'center');
       }else if(i===1||i===2){
         const regular=i===1;
@@ -2319,7 +2312,7 @@ function createPromotionCanvas() {
   drawRoundRect(ctx,contactX,footerY-5,contactWidth,59,12,'#d10a32');
   canvasText(ctx,'Liên hệ tư vấn',contactX+16,footerY+14,11,500,'#ffe5ee',contactWidth-32);
   canvasText(ctx,contact,contactX+16,footerY+37,14,700,'#fff',contactWidth-32);
-  canvasText(ctx,isDec()?'Tỷ lệ tính trên giá chưa VAT. Tổng ưu đãi bao gồm giá trị voucher GotIt.':'Tiền KM = (Giá trị HĐ ÷ 1,08) × Tổng % khuyến mãi. Mức ưu đãi thay đổi theo giá trị HĐ.',32,height-23,11,400,'#788198',width-64);
+  canvasText(ctx,isDec()?'Tỷ lệ tính trên giá chưa VAT. Tổng đã gồm GotIt làm tròn đến 10.000đ.':'Tiền KM = (Giá trị HĐ ÷ 1,08) × Tổng % khuyến mãi. Mức ưu đãi thay đổi theo giá trị HĐ.',32,height-23,11,400,'#788198',width-64);
   ctx.restore();
   return canvas;
 }
@@ -2335,7 +2328,7 @@ async function downloadPromotionPng() {
     const link = document.createElement('a');
     const customerName = state.customer === 'personal' ? 'ca-nhan' : 'doanh-nghiep';
     const campaign = CAMPAIGNS[state.customer];
-    const bonusSlug = campaign.bonusLabel === 'Ontop' ? 'ontop' : 'flash-sale';
+    const bonusSlug = campaign.bonusLabel === 'Early Bird' ? 'early-bird' : 'ontop';
     link.download = `bang-uu-dai-${customerName}-${state.includeFlash?bonusSlug:'thuong'}-thang-${campaign.month}-${campaign.year}.png`;
     link.href = url; document.body.append(link);link.click();link.remove();
     window.setTimeout(()=>URL.revokeObjectURL(url),30000);
